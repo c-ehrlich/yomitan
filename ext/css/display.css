@@ -2123,3 +2123,15 @@ button.footer-notification-close-button {
 :root[data-popup-display-mode=full-width] .frame-resizer-container {
     display: none;
 }
+
+
+/* Lookup counter */
+button.lookup-counter-button {
+    color: var(--text-color);
+    font-size: 0.9em;
+    min-width: 2em;
+    user-select: none;
+}
+button.lookup-counter-button[data-count='0'] {
+    opacity: 0.4;
+}
