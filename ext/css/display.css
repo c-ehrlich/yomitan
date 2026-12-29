@@ -2126,12 +2126,38 @@ button.footer-notification-close-button {
 
 
 /* Lookup counter */
-button.lookup-counter-button {
+button.lookup-counter-button,
+button.lookup-counter-button:active:not(:disabled) {
+    background-color: transparent;
     color: var(--text-color);
-    font-size: 0.9em;
-    min-width: 2em;
     user-select: none;
 }
-button.lookup-counter-button[data-count='0'] {
-    opacity: 0.4;
+.lookup-counter-pill {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 2.2em;
+    height: var(--action-button-size);
+    padding: 0 0.5em;
+    border-radius: 1em;
+    background-color: rgba(127, 127, 127, 0.3);
+    font-size: 0.85em;
+    line-height: 1;
+}
+.lookup-counter-button:active .lookup-counter-pill {
+    background-color: rgba(127, 127, 127, 0.5);
+}
+/* Both labels share one cell so that the pill keeps its width when they swap */
+.lookup-counter-count,
+.lookup-counter-plus {
+    grid-area: 1 / 1;
+}
+.lookup-counter-plus,
+.lookup-counter-button[data-count='0'] .lookup-counter-count,
+.lookup-counter-button:hover:not([data-clicked]) .lookup-counter-count {
+    visibility: hidden;
+}
+.lookup-counter-button[data-count='0'] .lookup-counter-plus,
+.lookup-counter-button:hover:not([data-clicked]) .lookup-counter-plus {
+    visibility: visible;
 }

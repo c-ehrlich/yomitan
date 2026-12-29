@@ -23,6 +23,7 @@ const STORAGE_KEY_PREFIX = 'lookupCount:';
 /**
  * Adds a button to each term entry showing how many times the user has counted that term.
  * Counts only change when the button is clicked.
+ * The button shows the count, or a plus sign when the count is zero or the button is hovered.
  */
 export class DisplayLookupCounter {
     /**
@@ -58,8 +59,24 @@ export class DisplayLookupCounter {
         button.type = 'button';
         button.className = 'action-button lookup-counter-button';
         button.dataset.lookupCountKey = key;
+
+        const pill = document.createElement('span');
+        pill.className = 'lookup-counter-pill';
+        const countLabel = document.createElement('span');
+        countLabel.className = 'lookup-counter-count';
+        const plusLabel = document.createElement('span');
+        plusLabel.className = 'lookup-counter-plus';
+        plusLabel.textContent = '+';
+        pill.append(countLabel, plusLabel);
+        button.append(pill);
+
         this._setCount(button, 0);
-        button.addEventListener('click', () => { this._increment(key); });
+        button.addEventListener('click', () => {
+            // Show the new count instead of the plus sign until the pointer leaves
+            button.dataset.clicked = 'true';
+            this._increment(key);
+        });
+        button.addEventListener('pointerleave', () => { delete button.dataset.clicked; });
         actions.prepend(button);
 
         void this._loadCount(button, key);
@@ -127,8 +144,11 @@ export class DisplayLookupCounter {
      * @param {number} count
      */
     _setCount(button, count) {
-        button.textContent = `${count}×`;
+        const countLabel = button.querySelector('.lookup-counter-count');
+        if (countLabel !== null) { countLabel.textContent = `${count}×`; }
         button.dataset.count = `${count}`;
-        button.title = `Looked up ${count} ${count === 1 ? 'time' : 'times'} (click to add one)`;
+        const title = `Looked up ${count} ${count === 1 ? 'time' : 'times'} (click to add one)`;
+        button.title = title;
+        button.setAttribute('aria-label', title);
     }
 }
